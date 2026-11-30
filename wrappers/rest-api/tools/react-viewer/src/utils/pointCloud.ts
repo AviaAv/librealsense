@@ -1,6 +1,3 @@
-// License: Apache 2.0. See LICENSE file in root directory.
-// Copyright(c) 2026 RealSense, Inc. All Rights Reserved.
-
 // The 3D view's points, computed from the raw depth frame as the SDK's rs2::pointcloud does:
 // each depth pixel is deprojected with the depth intrinsics and, to texture it, moved into the
 // color camera with the extrinsics and projected with the color intrinsics. The math follows

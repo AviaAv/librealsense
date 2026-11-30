@@ -1,6 +1,3 @@
-// License: Apache 2.0. See LICENSE file in root directory.
-// Copyright(c) 2026 RealSense, Inc. All Rights Reserved.
-
 import type { Frame } from '../api/frames'
 
 // Draws SDK frames as they are, with WebGL2. Depth is colored on the GPU by indexing its color table
