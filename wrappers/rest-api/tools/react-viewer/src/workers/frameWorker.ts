@@ -1,3 +1,6 @@
+// License: Apache 2.0. See LICENSE file in root directory.
+// Copyright(c) 2026 RealSense, Inc. All Rights Reserved.
+
 // Reads one stream's WebSocket off the main thread. Each message is
 // [uint32 LE header length][header JSON][frame bytes][depth only: color table].
 const decoder = new TextDecoder()

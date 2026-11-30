@@ -3211,7 +3211,7 @@ void rs2_get_colorizer_color_table(rs2_processing_block* colorizer, const rs2_fr
     VALIDATE_FIXED_SIZE(table_size, librealsense::colorizer::MAX_DEPTH * 3);
     auto block = dynamic_cast<librealsense::colorizer*>(colorizer->block.get());
     if (!block)
-        throw std::runtime_error("the processing block is not a colorizer");
+        throw librealsense::invalid_value_exception("the processing block is not a colorizer");
     ((frame_interface*)depth)->acquire();  // the rs2::frame below releases it
     block->get_color_table(rs2::frame((rs2_frame*)depth), table);
 }

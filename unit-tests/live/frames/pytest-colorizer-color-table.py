@@ -6,8 +6,7 @@ import numpy as np
 import pyrealsense2 as rs
 
 pytestmark = [
-    pytest.mark.device("D400*"),
-    pytest.mark.device_each("D500*"),
+    pytest.mark.device_each("D400*", "D500*"),
 ]
 
 

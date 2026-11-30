@@ -1,3 +1,6 @@
+// License: Apache 2.0. See LICENSE file in root directory.
+// Copyright(c) 2026 RealSense, Inc. All Rights Reserved.
+
 import { useEffect, useRef, useState } from 'react'
 import { openFrameStream, type Frame, type FrameHeader, type FrameStreamState } from './frames'
 import type { SupportedStreamProfile } from './types'
