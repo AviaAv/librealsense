@@ -2,8 +2,8 @@
 # Copyright(c) 2026 RealSense, Inc. All Rights Reserved.
 
 """
-Test FPS accuracy for all pairwise sensor stream combinations.
-Generates all (N choose 2) pairs of streams and verifies FPS for each.
+Test FPS accuracy for all pairs (nightly) and triplets (weekly) of sensor streams.
+Generates all (N choose size) combinations of streams and verifies FPS for each.
 """
 
 import pytest
@@ -26,6 +26,8 @@ pytestmark = [
     pytest.mark.device_exclude("D401"),
     pytest.mark.device_exclude("D585S"),
     pytest.mark.context("nightly"),
+    pytest.mark.timeout(300),
+    pytest.mark.known_issue("RSDSO-20465", device="D436", reason="color drops frames while depth streams at HD"),
 ]
 
 
@@ -76,13 +78,22 @@ def get_sensors_and_profiles(dev):
     return sensor_profiles_arr
 
 
-@pytest.mark.timeout(300)
-@pytest.mark.known_issue("RSDSO-20465", device="D436", reason="color drops frames while depth streams at HD")
-def test_fps_permutations(test_device):
+def run_fps_combinations(test_device, size):
     dev, ctx = test_device
     if "D585" in dev.get_info( rs.camera_info.name ) and dev.get_info( rs.camera_info.connection_type ) == "GMSL":
         require_min_fw_version( dev, rsutils.version( "7.62.0.0" ), "fps permutations" )
 
     sensor_profiles_array = get_sensors_and_profiles(dev)
-    all_pairs = [[a[1].stream_name(), b[1].stream_name()] for a, b in combinations(sensor_profiles_array, 2)]
-    fps_helper.perform_fps_test(sensor_profiles_array, all_pairs)
+    if len(sensor_profiles_array) < size:
+        pytest.skip(f"device has fewer than {size} streams")
+    all_combinations = [[p[1].stream_name() for p in c] for c in combinations(sensor_profiles_array, size)]
+    fps_helper.perform_fps_test(sensor_profiles_array, all_combinations)
+
+
+def test_fps_permutations(test_device):
+    run_fps_combinations(test_device, 2)
+
+
+@pytest.mark.context("weekly")
+def test_fps_triplets(test_device):
+    run_fps_combinations(test_device, 3)
